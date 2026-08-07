@@ -12,8 +12,14 @@
 | BDICT | `.bdict` | 百度    |
 | BCD   | `.bcd`   | 百度    |
 
-底层解析由 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs)
-提供。 解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
+底层解析由 Rust 库
+[`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs)
+进行。解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
+
+`r-cidian` 是 qinwf/cidian
+的现代化替代方案。开发初衷是仿照已经删库且无法编译的原 `cidian`
+包的功能，为 [`jiebaRS`](https://github.com/Yousa-Mirage/jiebaRS)
+提供方便的自定义词典导入功能。
 
 ## 安装
 
