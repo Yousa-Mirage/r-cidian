@@ -37,14 +37,27 @@ R CMD INSTALL .
 
 ## 使用说明
 
-```r
+``` r
 library(cidian)
 
 dictionary <- read_cidian("计算机科技.qcel")
 summary(dictionary)
+#> <summary.cidian_dictionary>
+#> Format: QCEL 
+#> Name: 计算机名词
+#> Category: 计算机科技
+#> Entries: 9,646 
+#> Weighted entries: 9,646
 
 entries <- as.data.frame(dictionary)
 head(entries)
+#>             word         code weight
+#> 1         阿里通  a, li, tong      8
+#> 2   阿姆达尔定律 a, mu, d....   9646
+#> 3 阿姆斯特朗公理 a, mu, s....   9645
+#> 4         阿帕网  a, pa, wang   9644
+#> 5     埃尔布朗基 ai, er, ....   9643
+#> 6   埃尔米特函数 ai, er, ....   9642
 ```
 
 其中，`entries$code` 是 list-column，每个元素都是一个字符向量。例如：
