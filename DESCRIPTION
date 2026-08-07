@@ -1,13 +1,13 @@
 Package: cidian
 Title: Read Chinese Input-Method Dictionaries
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     c(person(given = "Hao",
              family = "Cheng",
              role = c("aut", "cre", "cph"),
              email = "Yousa-Mirage@foxmail.com"))
-Description: Read Chinese input-method dictionary files into a common R data
-    model. The Rust backend supports Sogou, QQ Pinyin, and Baidu dictionary
+Description: Read Chinese input-method dictionary files into a common 'R' data
+    model. The 'Rust' backend supports Sogou, QQ Pinyin, and Baidu dictionary
     formats and preserves source metadata, code components, and weights.
 License: MIT + file LICENSE
 Encoding: UTF-8
@@ -21,7 +21,9 @@ Imports:
     rlang
 Config/roxygen2/version: 8.1.0
 Suggests:
+    rmarkdown,
     spelling,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Config/testthat/parallel: true
 Language: en-US
