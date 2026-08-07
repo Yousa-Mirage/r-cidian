@@ -1,6 +1,8 @@
 ^LICENSE\.md$
 ^README\.Rmd$
 ^justfile$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
 ^\.git$
 ^\.gitignore$
 ^\.github$
@@ -14,3 +16,11 @@
 ^src/Makevars\.win$
 \.Rcheck$
 .*\.tar\.gz$
+
+# compiled output
+^src/.*\.o$
+^src/.*\.so$
+
+# temporary files
+^test\.r$
+^test\.R$
