@@ -1,8 +1,12 @@
 ^LICENSE\.md$
 ^README\.Rmd$
+^\.git$
+^\.gitignore$
+^\.Rproj\.user$
+^\.vscode$
 ^src/\.cargo$
+^src/\.gitignore$
 ^src/rust/vendor$
 ^src/rust/target$
 ^src/Makevars$
 ^src/Makevars\.win$
-^\.vscode$

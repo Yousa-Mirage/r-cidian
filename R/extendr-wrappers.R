@@ -5,8 +5,8 @@
 #' @useDynLib cidian, .registration = TRUE
 NULL
 
-#' Return string `"Hello world!"` to R.
-#' @export
-hello_world <- function() .Call(wrap__hello_world)
+#' Parse a dictionary file with `cidian-rs` and convert it to R objects.
+#' @noRd
+parse_cidian <- function(path, format) .Call(wrap__parse_cidian, path, format)
 
 # nolint end
