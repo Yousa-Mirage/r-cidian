@@ -92,3 +92,46 @@ test_that("format and path validation gives actionable errors", {
     error = TRUE
   )
 })
+
+test_that("write_words() writes one word per line", {
+  dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
+  target <- tempfile()
+  on.exit(unlink(target), add = TRUE)
+
+  expect_identical(write_words(dictionary, target), target)
+  words <- readLines(target, encoding = "UTF-8")
+  expect_identical(words, dictionary$entries$word)
+})
+
+test_that("write_words() asks before overwriting", {
+  dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
+  target <- tempfile()
+  on.exit(unlink(target), add = TRUE)
+  writeLines("old", target)
+
+  # Answering no aborts without touching the file
+  local_mocked_bindings(askYesNo = function(...) FALSE, .package = "utils")
+  expect_error(write_words(dictionary, target))
+
+  # Answering yes overwrites
+  local_mocked_bindings(askYesNo = function(...) TRUE, .package = "utils")
+  write_words(dictionary, target)
+  expect_identical(
+    readLines(target, encoding = "UTF-8"),
+    dictionary$entries$word
+  )
+})
+
+test_that("write_words() overwrite argument is honoured", {
+  dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
+  target <- tempfile()
+  on.exit(unlink(target), add = TRUE)
+  writeLines("old", target)
+
+  expect_error(write_words(dictionary, target, overwrite = FALSE))
+  write_words(dictionary, target, overwrite = TRUE)
+  expect_identical(
+    readLines(target, encoding = "UTF-8"),
+    dictionary$entries$word
+  )
+})

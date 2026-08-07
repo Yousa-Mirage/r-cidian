@@ -77,6 +77,58 @@ read_cidian <- function(
   result
 }
 
+#' Write dictionary entries to a text file
+#'
+#' `write_words()` writes the word of every entry in `x` to `path`,
+#' one word per line, preserving the source order.
+#'
+#' When `path` already exists, the function asks for confirmation unless
+#' `overwrite` is given explicitly.
+#'
+#' @param x A `cidian_dictionary` object.
+#' @param path A path to the output file.
+#' @param ... Must be empty.
+#' @param overwrite Whether to replace `path` when it already exists. `NULL`
+#'   (the default) asks interactively; `TRUE` overwrites without asking;
+#'   `FALSE` errors.
+#'
+#' @return The `path`, invisibly.
+#' @export
+#' @examples
+#' \dontrun{
+#' dictionary <- read_cidian("计算机科技.qcel")
+#' write_words(dictionary, "words.txt")
+#' }
+write_words <- function(x, path, ..., overwrite = NULL) {
+  rlang::check_dots_empty()
+
+  validate_cidian_dictionary(x)
+  rlang::check_string(path, allow_empty = FALSE, arg = "path")
+  rlang::check_bool(overwrite, allow_null = TRUE)
+
+  path <- path.expand(path)
+
+  if (file.exists(path)) {
+    if (is.null(overwrite)) {
+      proceed <- utils::askYesNo(
+        paste0("Overwrite ", path, "?"),
+        default = FALSE
+      )
+      if (!isTRUE(proceed)) {
+        cli::cli_abort("Not overwriting {.path {path}}.")
+      }
+    } else if (!isTRUE(overwrite)) {
+      cli::cli_abort(c(
+        "Output file already exists.",
+        "i" = "Supply {.code overwrite = TRUE} to replace {.path {path}}."
+      ))
+    }
+  }
+
+  writeLines(cidian_entries(x)$word, path, useBytes = TRUE)
+  invisible(path)
+}
+
 #' Extract dictionary entries
 #'
 #' @param x A `cidian_dictionary` object.

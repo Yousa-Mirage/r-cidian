@@ -61,6 +61,11 @@ dictionary$entries$code[[1]]
 #> [1] "a" "li" "tong"
 ```
 
+`write_words(dictionary, "words.txt")`
+可以把词典中所有词语每行一个写入文本文件，可用于为 `jiebaRS`
+等分词工具提供自定义词典（`jiebaRS` 已内置了 `import_cidian()`
+函数用于从输入法词库中导入自定义词语）。
+
 ## 许可证
 
 MIT License
