@@ -1,0 +1,22 @@
+[package]
+name = "cidian"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+name = "cidian"
+
+[[bin]]
+name = "document"
+path = "document.rs"
+
+[dependencies]
+cidian-core = { package = "cidian-rs", version = "0.1" }
+extendr-api = "*"
+
+[profile.release]
+lto = true
+codegen-units = 1
