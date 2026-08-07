@@ -7,4 +7,5 @@
 src/rust/vendor
 src/Makevars
 src/Makevars.win
-..Rcheck
+*.Rcheck
+/*.tar.gz
