@@ -30,7 +30,7 @@ cidian_formats <- function() {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' dictionary
 #' as.data.frame(dictionary)
 #' }
@@ -96,7 +96,7 @@ read_cidian <- function(
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' write_words(dictionary, "words.txt")
 #' }
 write_words <- function(x, path, ..., overwrite = NULL) {
@@ -138,7 +138,7 @@ write_words <- function(x, path, ..., overwrite = NULL) {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' cidian_entries(dictionary)
 #' }
 cidian_entries <- function(x) {
@@ -154,7 +154,7 @@ cidian_entries <- function(x) {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' cidian_metadata(dictionary)
 #' }
 cidian_metadata <- function(x) {
@@ -170,7 +170,7 @@ cidian_metadata <- function(x) {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' print(dictionary)
 #' }
 print.cidian_dictionary <- function(x, ...) {
@@ -189,7 +189,7 @@ print.cidian_dictionary <- function(x, ...) {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' as.data.frame(dictionary)
 #' }
 as.data.frame.cidian_dictionary <- function(x, ...) {
@@ -208,7 +208,7 @@ as.data.frame.cidian_dictionary <- function(x, ...) {
 #' @export
 #' @examples
 #' \dontrun{
-#' dictionary <- read_cidian("计算机科技.qcel")
+#' dictionary <- read_cidian("computer.qcel")
 #' summary(dictionary)
 #' }
 summary.cidian_dictionary <- function(object, ...) {

@@ -17,7 +17,7 @@ Extract dictionary metadata
 }
 \examples{
 \dontrun{
-dictionary <- read_cidian("计算机科技.qcel")
+dictionary <- read_cidian("computer.qcel")
 cidian_metadata(dictionary)
 }
 }

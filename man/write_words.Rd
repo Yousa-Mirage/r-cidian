@@ -30,7 +30,7 @@ When \code{path} already exists, the function asks for confirmation unless
 }
 \examples{
 \dontrun{
-dictionary <- read_cidian("计算机科技.qcel")
+dictionary <- read_cidian("computer.qcel")
 write_words(dictionary, "words.txt")
 }
 }

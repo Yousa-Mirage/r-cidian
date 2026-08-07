@@ -20,7 +20,7 @@ Summarize a dictionary
 }
 \examples{
 \dontrun{
-dictionary <- read_cidian("计算机科技.qcel")
+dictionary <- read_cidian("computer.qcel")
 summary(dictionary)
 }
 }

@@ -31,7 +31,7 @@ wrong.
 }
 \examples{
 \dontrun{
-dictionary <- read_cidian("计算机科技.qcel")
+dictionary <- read_cidian("computer.qcel")
 dictionary
 as.data.frame(dictionary)
 }
