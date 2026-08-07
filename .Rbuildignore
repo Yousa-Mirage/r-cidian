@@ -3,6 +3,7 @@
 ^justfile$
 ^\.git$
 ^\.gitignore$
+^\.github$
 ^\.Rproj\.user$
 ^\.vscode$
 ^src/\.cargo$
