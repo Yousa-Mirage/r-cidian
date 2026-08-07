@@ -114,7 +114,7 @@ cidian_metadata <- function(x) {
 #'
 #' @param x A `cidian_dictionary` object.
 #' @param ... Must be empty.
-#' 
+#'
 #' @export
 #' @examples
 #' \dontrun{

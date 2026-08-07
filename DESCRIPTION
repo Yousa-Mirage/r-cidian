@@ -21,5 +21,7 @@ Imports:
     rlang
 Config/roxygen2/version: 8.1.0
 Suggests:
+    spelling,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Language: en-US
