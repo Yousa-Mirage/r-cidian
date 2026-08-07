@@ -9,8 +9,9 @@ default:
 test:
     Rscript -e 'devtools::test()'
 
-# Run `devtools::document()`
+# Run `devtools::document()`, after regenerating the extendr wrappers
 document:
+    cd src && cargo run --quiet --manifest-path rust/Cargo.toml --bin document
     Rscript -e 'devtools::document()'
     Rscript -e 'devtools::build_readme()'
 
