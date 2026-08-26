@@ -8,8 +8,11 @@ Authors@R:
            email = "Yousa-Mirage@foxmail.com")
 Description: Read Chinese input-method dictionary files into a common 'R' data
     model. The 'Rust' backend supports Sogou, QQ Pinyin, and Baidu dictionary
-    formats and preserves source metadata, code components, and weights.
+    formats and preserves source metadata, code components, and weights. This is
+    useful for building a custom Chinese word segmentation dictionary.
 License: MIT + file LICENSE
+URL: https://github.com/Yousa-Mirage/r-cidian
+BugReports: https://github.com/Yousa-Mirage/r-cidian/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/rextendr/version: 0.5.0
