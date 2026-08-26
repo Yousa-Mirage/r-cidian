@@ -1,6 +1,20 @@
 
 # r-cidian
 
+<div data-align="center">
+
+<!-- badges: start -->
+
+[![GitHub
+Stars](https://img.shields.io/github/stars/Yousa-Mirage/r-cidian?style=social)](https://github.com/Yousa-Mirage/r-cidian)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Ask
+DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Yousa-Mirage/r-cidian)
+<!-- badges: end -->
+
+</div>
+
 `r-cidian` 读取中文输入法词库，并把不同格式转换成统一的
 `cidian_dictionary` 对象。目前支持以下格式：
 
@@ -23,11 +37,39 @@
 
 ## 安装
 
-本包需要 Cargo 和 Rust 编译器。开发版本可以从本地源码安装：
+### 从 CRAN 安装
+
+你可以从 CRAN 安装 r-cidian 的发布版本：
 
 ``` r
-R CMD INSTALL .
+install.packages("cidian")
 ```
+
+> 如果您使用 Linux，您可以尝试从
+> [P3M](https://packagemanager.posit.co/client/#/repos/cran/packages/cidian/overview)
+> 为不同的 Linux 发行版安装预编译的二进制文件，避免从源代码编译。
+
+### R-universe / R-multiverse
+
+R-universe 和 R-multiverse 上提供了预编译的二进制包：
+
+``` r
+install.packages("cidian", repos = "https://yousa-mirage.r-universe.dev")
+```
+
+``` r
+install.packages("cidian", repos = "https://community.r-multiverse.org")
+```
+
+### 从源码安装
+
+使用 [pak](https://pak.r-lib.org/) 从源码安装：
+
+``` r
+pak::pak("Yousa-Mirage/r-cidian")
+```
+
+> **注意：** 从源码构建需要 Rust 工具链来编译 Rust 后端。
 
 ## 使用说明
 
@@ -43,7 +85,7 @@ summary(dictionary)
 #> Entries: 9,646 
 #> Weighted entries: 9,646
 
-entries <- as.data.frame(dictionary)
+entries <- cidian_entries(dictionary)
 head(entries)
 #>             word         code weight
 #> 1         阿里通  a, li, tong      8
@@ -52,6 +94,8 @@ head(entries)
 #> 4         阿帕网  a, pa, wang   9644
 #> 5     埃尔布朗基 ai, er, ....   9643
 #> 6   埃尔米特函数 ai, er, ....   9642
+
+# cidian_metadata(dictionary) 可以获取该词典的元信息
 ```
 
 其中，`entries$code` 是 list-column，每个元素都是一个字符向量。例如：
@@ -65,6 +109,14 @@ dictionary$entries$code[[1]]
 可以把词典中所有词语每行一个写入文本文件，可用于为 `jiebaRS`
 等分词工具提供自定义词典（`jiebaRS` 已内置了 `import_cidian()`
 函数用于从输入法词库中导入自定义词语）。
+
+## 致谢
+
+- 感谢 nopdan
+  大佬的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及
+  [nopdan/rose](https://github.com/nopdan/rose)
+  蔷薇词库转换库，开发过程中大量参考了大佬的博客文章和代码实现。
+- 感谢 qinwf/cidian 项目为本包提供了开发动机。
 
 ## 许可证
 
