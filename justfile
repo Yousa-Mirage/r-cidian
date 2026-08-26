@@ -21,7 +21,7 @@ format:
     cargo fmt --manifest-path src/rust/Cargo.toml
 
 # Run Jarl check, spell check and cargo clippy
-lint:
+check:
     jarl check .
     Rscript -e "devtools::spell_check()"
     cargo clippy --manifest-path src/rust/Cargo.toml -- -D warnings

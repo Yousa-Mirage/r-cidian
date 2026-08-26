@@ -1,5 +1,5 @@
 Package: cidian
-Title: Read Chinese Input-Method Dictionaries
+Title: Read and Parse Chinese Input-Method Dictionaries
 Version: 0.1.0
 Authors@R: 
     person(given = "Hao",
