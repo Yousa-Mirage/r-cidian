@@ -5,8 +5,10 @@
 
 <!-- badges: start -->
 
-[![GitHub
-Stars](https://img.shields.io/github/stars/Yousa-Mirage/r-cidian?style=social)](https://github.com/Yousa-Mirage/r-cidian)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/cidian)](https://CRAN.R-project.org/package=cidian)
+[![R-universe
+version](https://Yousa-Mirage.r-universe.dev/cidian/badges/version)](https://Yousa-Mirage.r-universe.dev/cidian)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Ask
