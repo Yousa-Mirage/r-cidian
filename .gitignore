@@ -10,3 +10,4 @@ src/Makevars.win
 *.Rcheck
 /*.tar.gz
 cran-comments.md
+CRAN-SUBMISSION
