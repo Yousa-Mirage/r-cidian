@@ -167,6 +167,7 @@ cidian_metadata <- function(x) {
 #' @param x A `cidian_dictionary` object.
 #' @param ... Must be empty.
 #'
+#' @return Invisibly returns a `summary.cidian_dictionary` object summarizing `x`.
 #' @export
 #' @examples
 #' \dontrun{
