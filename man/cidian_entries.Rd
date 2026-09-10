@@ -17,8 +17,6 @@ A base \code{data.frame} with \code{word}, \code{code}, and \code{weight} column
 Extract dictionary entries
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-cidian_entries(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+head(cidian_entries(x))
 }

@@ -19,8 +19,6 @@ A base \code{data.frame} with \code{word}, \code{code}, and \code{weight} column
 Convert a dictionary to a data frame
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-as.data.frame(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+head(as.data.frame(x))
 }

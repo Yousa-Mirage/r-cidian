@@ -19,8 +19,6 @@ format, metadata, entry count, and number of weighted entries.
 Summarize a dictionary
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-summary(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+summary(x)
 }

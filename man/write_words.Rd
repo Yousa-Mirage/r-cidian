@@ -29,8 +29,6 @@ When \code{path} already exists, the function asks for confirmation unless
 \code{overwrite} is given explicitly.
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-write_words(dictionary, "words.txt")
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+write_words(x, tempfile(fileext = ".txt"))
 }

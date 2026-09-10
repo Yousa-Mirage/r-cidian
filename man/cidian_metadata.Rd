@@ -16,8 +16,6 @@ A list with \code{name}, \code{category}, \code{description}, and \code{extra} f
 Extract dictionary metadata
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-cidian_metadata(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+cidian_metadata(x)
 }

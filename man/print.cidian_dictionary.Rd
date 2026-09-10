@@ -18,8 +18,6 @@ Invisibly returns a \code{summary.cidian_dictionary} object summarizing \code{x}
 Print a dictionary summary
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-print(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+print(x)
 }

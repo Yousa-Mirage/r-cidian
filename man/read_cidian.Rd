@@ -30,9 +30,6 @@ The format is inferred from the file extension when \code{format} is omitted or
 wrong.
 }
 \examples{
-\dontrun{
-dictionary <- read_cidian("computer.qcel")
-dictionary
-as.data.frame(dictionary)
-}
+x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+x
 }

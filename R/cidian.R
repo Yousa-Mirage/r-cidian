@@ -29,11 +29,8 @@ cidian_formats <- function() {
 #'   vectors, and `entries$weight` is a numeric vector.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' dictionary
-#' as.data.frame(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' x
 read_cidian <- function(
   path,
   ...,
@@ -95,10 +92,8 @@ read_cidian <- function(
 #' @return The `path`, invisibly.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' write_words(dictionary, "words.txt")
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' write_words(x, tempfile(fileext = ".txt"))
 write_words <- function(x, path, ..., overwrite = NULL) {
   rlang::check_dots_empty()
 
@@ -137,10 +132,8 @@ write_words <- function(x, path, ..., overwrite = NULL) {
 #'   `code` is a list-column of character vectors and `weight` is numeric.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' cidian_entries(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' head(cidian_entries(x))
 cidian_entries <- function(x) {
   validate_cidian_dictionary(x)
   x$entries
@@ -153,10 +146,8 @@ cidian_entries <- function(x) {
 #' @return A list with `name`, `category`, `description`, and `extra` fields.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' cidian_metadata(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' cidian_metadata(x)
 cidian_metadata <- function(x) {
   validate_cidian_dictionary(x)
   x$metadata
@@ -170,10 +161,8 @@ cidian_metadata <- function(x) {
 #' @return Invisibly returns a `summary.cidian_dictionary` object summarizing `x`.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' print(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' print(x)
 print.cidian_dictionary <- function(x, ...) {
   rlang::check_dots_empty()
   validate_cidian_dictionary(x)
@@ -189,10 +178,8 @@ print.cidian_dictionary <- function(x, ...) {
 #'   `code` is a list-column of character vectors and `weight` is numeric.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' as.data.frame(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' head(as.data.frame(x))
 as.data.frame.cidian_dictionary <- function(x, ...) {
   rlang::check_dots_empty()
   validate_cidian_dictionary(x)
@@ -208,10 +195,8 @@ as.data.frame.cidian_dictionary <- function(x, ...) {
 #'   format, metadata, entry count, and number of weighted entries.
 #' @export
 #' @examples
-#' \dontrun{
-#' dictionary <- read_cidian("computer.qcel")
-#' summary(dictionary)
-#' }
+#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
+#' summary(x)
 summary.cidian_dictionary <- function(object, ...) {
   rlang::check_dots_empty()
   validate_cidian_dictionary(object)

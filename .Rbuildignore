@@ -5,6 +5,7 @@
 ^AGENTS\.md$
 ^CRAN-SUBMISSION$
 ^\.git$
+^\.jj$
 ^\.gitignore$
 ^\.github$
 ^\.Rproj\.user$
