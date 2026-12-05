@@ -2,6 +2,7 @@
 
 - `as.data.frame()` 方法现在接受 `row.names`、`optional` 等标准参数，因此 `data.frame(x)` 可以正常工作。
 - `read_cidian()` 不再因用户在全局环境中定义了 `data.frame` 或 `I` 而失败。
+- `read_cidian()` 解析失败时的错误信息不再重复显示两次。
 
 # cidian 0.1.0
 

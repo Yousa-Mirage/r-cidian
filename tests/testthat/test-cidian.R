@@ -130,6 +130,13 @@ test_that("format and path validation gives actionable errors", {
   )
 })
 
+test_that("parser errors are reported once", {
+  expect_snapshot(
+    read_cidian(test_path("fixtures", "game.bdict"), format = "scel"),
+    error = TRUE
+  )
+})
+
 test_that("write_words() writes one word per line", {
   dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
   target <- tempfile()

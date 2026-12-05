@@ -58,6 +58,7 @@ read_cidian <- function(
     rlang::arg_match(format, values = cidian_formats(), error_arg = "format")
   }
 
+  error_call <- rlang::current_env()
   result <- tryCatch(
     parse_cidian(path, format),
     error = function(error) {
@@ -66,7 +67,7 @@ read_cidian <- function(
           "Failed to parse dictionary file.",
           "x" = "{conditionMessage(error)}"
         ),
-        parent = error
+        call = error_call
       )
     }
   )

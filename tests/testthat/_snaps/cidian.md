@@ -18,3 +18,12 @@
       Error in `read_cidian()`:
       ! `format` must be one of "scel", "qcel", "qpyd", "bdict", or "bcd", not "unknown".
 
+# parser errors are reported once
+
+    Code
+      read_cidian(test_path("fixtures", "game.bdict"), format = "scel")
+    Condition
+      Error in `read_cidian()`:
+      ! Failed to parse dictionary file.
+      x invalid SCEL magic: found [62, 69, 70, 74]
+
