@@ -141,6 +141,17 @@ test_that("parser errors are reported once", {
   )
 })
 
+test_that("read errors carry condition classes", {
+  expect_error(
+    read_cidian("missing.qcel"),
+    class = "cidian_file_error"
+  )
+  expect_error(
+    read_cidian(test_path("fixtures", "game.bdict"), format = "scel"),
+    class = "cidian_parse_error"
+  )
+})
+
 test_that("write_words() writes one word per line", {
   dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
   target <- tempfile()

@@ -4,6 +4,8 @@
 - `read_cidian()` 不再因用户在全局环境中定义了 `data.frame` 或 `I` 而失败。
 - `read_cidian()` 解析失败时的错误信息不再重复显示两次。
 - `print()` 方法现在按照 R 的惯例不可见地返回 `x`，而不是摘要对象。
+- `read_cidian()` 的错误现在带有类型信息：文件不存在时为 `cidian_file_error`，解析失败时为
+  `cidian_parse_error`。
 
 # cidian 0.1.0
 

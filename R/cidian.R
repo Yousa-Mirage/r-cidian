@@ -42,10 +42,13 @@ read_cidian <- function(
   rlang::check_string(path, allow_empty = FALSE, arg = "path")
   path <- path.expand(path)
   if (!file.exists(path)) {
-    cli::cli_abort(c(
-      "Dictionary file does not exist.",
-      "x" = "Cannot read {.path {path}}."
-    ))
+    cli::cli_abort(
+      c(
+        "Dictionary file does not exist.",
+        "x" = "Cannot read {.path {path}}."
+      ),
+      class = "cidian_file_error"
+    )
   }
 
   # Check the format
@@ -67,6 +70,7 @@ read_cidian <- function(
           "Failed to parse dictionary file.",
           "x" = "{conditionMessage(error)}"
         ),
+        class = "cidian_parse_error",
         call = error_call
       )
     }
