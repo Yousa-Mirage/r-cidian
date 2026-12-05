@@ -43,8 +43,11 @@ fn metadata_to_r(metadata: cidian_core::Metadata) -> List {
     )
 }
 
-fn entries_to_r(entries: Vec<cidian_core::Entry>) -> Result<Robj> {
+// Build the data frame directly.
+fn entries_to_r(entries: Vec<cidian_core::Entry>) -> Result<List> {
     let entry_len = entries.len();
+    let row_count = i32::try_from(entry_len)
+        .map_err(|_| Error::Other("too many entries for an R data frame".to_owned()))?;
 
     let mut words = Vec::with_capacity(entry_len);
     let mut codes = Vec::<Robj>::with_capacity(entry_len);
@@ -56,8 +59,19 @@ fn entries_to_r(entries: Vec<cidian_core::Entry>) -> Result<Robj> {
         weights.push(entry.weight);
     }
 
-    let codes = call!("I", List::from_values(codes))?;
-    call!("data.frame", word = words, code = codes, weight = weights)
+    let mut codes = List::from_values(codes);
+    codes.set_class(["AsIs"])?;
+
+    let row_names: Robj = if row_count == 0 {
+        Integers::new(0).into()
+    } else {
+        Integers::from_values([Rint::na(), Rint::from(-row_count)]).into()
+    };
+
+    let mut data_frame = list!(word = words, code = codes, weight = weights);
+    data_frame.set_class(["data.frame"])?;
+    data_frame.set_attrib(row_names_symbol(), row_names)?;
+    Ok(data_frame)
 }
 
 extendr_module! {

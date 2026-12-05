@@ -31,6 +31,29 @@ test_that("a QCEL dictionary is converted to the common R model", {
   expect_identical(read_cidian(path, format = NULL)$format, "qcel")
 })
 
+test_that("entries match base data.frame() and ignore global masking", {
+  path <- test_path("fixtures", "computer.qcel")
+  entries <- cidian_entries(read_cidian(path))
+
+  expect_identical(
+    entries,
+    data.frame(
+      word = entries$word,
+      code = I(unclass(entries$code)),
+      weight = entries$weight
+    )
+  )
+
+  rlang::local_bindings(
+    data.frame = function(...) stop("masked"),
+    .env = globalenv()
+  )
+  expect_identical(
+    cidian_entries(read_cidian(path)),
+    entries
+  )
+})
+
 test_that("all supported parser formats can be read", {
   fixtures <- c(
     scel = "xiangqi.scel",
