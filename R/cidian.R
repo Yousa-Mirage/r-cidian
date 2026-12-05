@@ -53,8 +53,21 @@ read_cidian <- function(
 
   # Check the format
   if (missing(format) || is.null(format)) {
-    format <- tolower(tools::file_ext(path))
-    rlang::arg_match(format, values = cidian_formats(), error_arg = "format")
+    extension <- tools::file_ext(path)
+    format <- tolower(extension)
+    if (!format %in% cidian_formats()) {
+      info <- if (nzchar(extension)) {
+        paste0("Unsupported file extension {.val {extension}}.")
+      } else {
+        "The file has no extension."
+      }
+
+      cli::cli_abort(c(
+        "Cannot infer the dictionary format from {.path {path}}.",
+        "x" = info,
+        "i" = "Supply {.arg format}, one of {.or {.val {cidian_formats()}}}."
+      ))
+    }
   } else {
     rlang::check_string(format, allow_empty = FALSE, arg = "format")
     format <- tolower(sub("^\\.", "", format))

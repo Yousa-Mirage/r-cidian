@@ -123,7 +123,7 @@ test_that("format and path validation gives actionable errors", {
   on.exit(unlink(extensionless), add = TRUE)
   expect_true(file.create(extensionless))
 
-  expect_error(read_cidian(extensionless))
+  expect_error(read_cidian(extensionless), "has no extension")
   expect_error(read_cidian("missing.qcel"))
   expect_error(cidian_entries(list()))
   expect_error(read_cidian(NA_character_))
@@ -137,6 +137,39 @@ test_that("format and path validation gives actionable errors", {
 test_that("parser errors are reported once", {
   expect_snapshot(
     read_cidian(test_path("fixtures", "game.bdict"), format = "scel"),
+    error = TRUE
+  )
+})
+
+test_that("the format is inferred from the extension case-insensitively", {
+  target <- tempfile(fileext = ".QCEL")
+  on.exit(unlink(target), add = TRUE)
+  file.copy(test_path("fixtures", "computer.qcel"), target)
+
+  expect_identical(read_cidian(target)$format, "qcel")
+  expect_identical(read_cidian(target, format = NULL)$format, "qcel")
+})
+
+test_that("an uninferable format asks for an explicit format", {
+  directory <- tempfile()
+  expect_true(dir.create(directory))
+
+  old <- setwd(directory)
+  on.exit(
+    {
+      setwd(old)
+      unlink(directory, recursive = TRUE)
+    },
+    add = TRUE
+  )
+  expect_true(all(file.create(c("dictionary.txt", "dictionary"))))
+
+  expect_snapshot(
+    read_cidian("dictionary.txt"),
+    error = TRUE
+  )
+  expect_snapshot(
+    read_cidian("dictionary", format = NULL),
     error = TRUE
   )
 })

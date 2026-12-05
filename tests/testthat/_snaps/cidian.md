@@ -27,3 +27,23 @@
       ! Failed to parse dictionary file.
       x invalid SCEL magic: found [62, 69, 70, 74]
 
+# an uninferable format asks for an explicit format
+
+    Code
+      read_cidian("dictionary.txt")
+    Condition
+      Error in `read_cidian()`:
+      ! Cannot infer the dictionary format from 'dictionary.txt'.
+      x Unsupported file extension "txt".
+      i Supply `format`, one of "scel", "qcel", "qpyd", "bdict", or "bcd".
+
+---
+
+    Code
+      read_cidian("dictionary", format = NULL)
+    Condition
+      Error in `read_cidian()`:
+      ! Cannot infer the dictionary format from 'dictionary'.
+      x The file has no extension.
+      i Supply `format`, one of "scel", "qcel", "qpyd", "bdict", or "bcd".
+
