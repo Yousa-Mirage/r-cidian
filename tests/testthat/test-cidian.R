@@ -85,6 +85,10 @@ test_that("dictionary methods expose stable summaries", {
   dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
 
   expect_snapshot(print(dictionary))
+  expect_identical(
+    expect_output(print(dictionary)),
+    dictionary
+  )
 
   summary <- summary(dictionary)
   expect_s3_class(summary, "summary.cidian_dictionary")

@@ -159,7 +159,7 @@ cidian_metadata <- function(x) {
 #' @param x A `cidian_dictionary` object.
 #' @param ... Must be empty.
 #'
-#' @return Invisibly returns a `summary.cidian_dictionary` object summarizing `x`.
+#' @return `x`, invisibly.
 #' @export
 #' @examples
 #' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
@@ -168,6 +168,7 @@ print.cidian_dictionary <- function(x, ...) {
   rlang::check_dots_empty()
   validate_cidian_dictionary(x)
   print(summary(x))
+  invisible(x)
 }
 
 #' Convert a dictionary to a data frame

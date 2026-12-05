@@ -12,7 +12,7 @@
 \item{...}{Must be empty.}
 }
 \value{
-Invisibly returns a \code{summary.cidian_dictionary} object summarizing \code{x}.
+\code{x}, invisibly.
 }
 \description{
 Print a dictionary summary
