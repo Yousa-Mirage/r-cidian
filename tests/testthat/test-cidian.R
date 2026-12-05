@@ -68,12 +68,26 @@ test_that("dictionary methods expose stable summaries", {
   expect_identical(summary$entries, nrow(dictionary$entries))
 })
 
-test_that("as.data.frame() rejects additional arguments", {
+test_that("as.data.frame() accepts the generic's standard arguments", {
   dictionary <- read_cidian(test_path("fixtures", "xiangqi.scel"))
+  entries <- cidian_entries(dictionary)
+  row_names <- paste0("r", seq_len(nrow(entries)))
 
-  expect_snapshot(
-    as.data.frame(dictionary, row.names = 1:2),
-    error = TRUE
+  expect_identical(
+    as.data.frame(dictionary),
+    entries
+  )
+  expect_identical(
+    rownames(as.data.frame(dictionary, row.names = row_names)),
+    row_names
+  )
+  expect_identical(
+    nrow(data.frame(dictionary)),
+    nrow(entries)
+  )
+  expect_identical(
+    data.frame(dictionary)$word,
+    entries$word
   )
 })
 

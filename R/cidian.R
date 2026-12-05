@@ -172,7 +172,7 @@ print.cidian_dictionary <- function(x, ...) {
 #' Convert a dictionary to a data frame
 #'
 #' @param x A `cidian_dictionary` object.
-#' @param ... Must be empty.
+#' @param row.names,optional,... Passed on to [as.data.frame()].
 #'
 #' @return A base `data.frame` with `word`, `code`, and `weight` columns.
 #'   `code` is a list-column of character vectors and `weight` is numeric.
@@ -180,10 +180,20 @@ print.cidian_dictionary <- function(x, ...) {
 #' @examples
 #' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
 #' head(as.data.frame(x))
-as.data.frame.cidian_dictionary <- function(x, ...) {
-  rlang::check_dots_empty()
+as.data.frame.cidian_dictionary <- function(
+  x,
+  row.names = NULL,
+  optional = FALSE,
+  ...
+) {
   validate_cidian_dictionary(x)
-  cidian_entries(x)
+
+  as.data.frame(
+    cidian_entries(x),
+    row.names = row.names,
+    optional = optional,
+    ...
+  )
 }
 
 #' Summarize a dictionary

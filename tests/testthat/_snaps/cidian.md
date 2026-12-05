@@ -10,16 +10,6 @@
       Entries: 1,772 
       Weighted entries: 1,772 
 
-# as.data.frame() rejects additional arguments
-
-    Code
-      as.data.frame(dictionary, row.names = 1:2)
-    Condition
-      Error in `as.data.frame()`:
-      ! `...` must be empty.
-      x Problematic argument:
-      * row.names = 1:2
-
 # format and path validation gives actionable errors
 
     Code

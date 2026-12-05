@@ -1,3 +1,7 @@
+# cidian (development version)
+
+- `as.data.frame()` 方法现在接受 `row.names`、`optional` 等标准参数，因此 `data.frame(x)` 可以正常工作。
+
 # cidian 0.1.0
 
 - `read_cidian()` 现在可以将 SCEL、QCEL、QPYD、BDICT 和 BCD 文件读入统一的 `cidian_dictionary`

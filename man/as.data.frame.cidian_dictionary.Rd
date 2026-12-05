@@ -4,12 +4,12 @@
 \alias{as.data.frame.cidian_dictionary}
 \title{Convert a dictionary to a data frame}
 \usage{
-\method{as.data.frame}{cidian_dictionary}(x, ...)
+\method{as.data.frame}{cidian_dictionary}(x, row.names = NULL, optional = FALSE, ...)
 }
 \arguments{
 \item{x}{A \code{cidian_dictionary} object.}
 
-\item{...}{Must be empty.}
+\item{row.names, optional, ...}{Passed on to \code{\link[=as.data.frame]{as.data.frame()}}.}
 }
 \value{
 A base \code{data.frame} with \code{word}, \code{code}, and \code{weight} columns.
