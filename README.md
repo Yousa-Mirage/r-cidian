@@ -11,8 +11,7 @@ status](https://www.r-pkg.org/badges/version/cidian)](https://CRAN.R-project.org
 version](https://Yousa-Mirage.r-universe.dev/cidian/badges/version)](https://Yousa-Mirage.r-universe.dev/cidian)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Ask
-DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Yousa-Mirage/r-cidian)
+
 <!-- badges: end -->
 
 </div>
@@ -41,7 +40,7 @@ DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Yousa-Mirage/r-c
 
 ### 从 CRAN 安装
 
-你可以从 CRAN 安装 r-cidian 的发布版本：
+从 CRAN 安装 r-cidian 的发布版本：
 
 ``` r
 install.packages("cidian")
@@ -56,10 +55,10 @@ install.packages("cidian")
 R-universe 和 R-multiverse 上提供了预编译的二进制包：
 
 ``` r
+# 从 R-universe 安装
 install.packages("cidian", repos = "https://yousa-mirage.r-universe.dev")
-```
 
-``` r
+# 从 R-multiverse 安装
 install.packages("cidian", repos = "https://community.r-multiverse.org")
 ```
 

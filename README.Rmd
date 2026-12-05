@@ -17,10 +17,11 @@ knitr::opts_chunk$set(
 <div align="center">
 
 <!-- badges: start -->
+
 [![CRAN status](https://www.r-pkg.org/badges/version/cidian)](https://CRAN.R-project.org/package=cidian)
 [![R-universe version](https://Yousa-Mirage.r-universe.dev/cidian/badges/version)](https://Yousa-Mirage.r-universe.dev/cidian)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Yousa-Mirage/r-cidian)
+
 <!-- badges: end -->
 
 </div>
@@ -35,35 +36,31 @@ knitr::opts_chunk$set(
   | BDICT | `.bdict` | 百度    |
   | BCD   | `.bcd`   | 百度    |
 
-底层解析由 Rust 库 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs)
-进行。解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
+底层解析由 Rust 库 [`cidian-rs`](https://github.com/Yousa-Mirage/cidian-rs) 进行。解析结果保持词条在源文件中的顺序，不会自动规范化、排序或去重。
 
-`r-cidian` 是 qinwf/cidian 的现代化替代方案。开发初衷是仿照已经删库且无法编译的原 `cidian` 包的功能，为
-[`jiebaRS`](https://github.com/Yousa-Mirage/jiebaRS) 提供方便的自定义词典导入功能。
+`r-cidian` 是 qinwf/cidian 的现代化替代方案。开发初衷是仿照已经删库且无法编译的原 `cidian` 包的功能，为 [`jiebaRS`](https://github.com/Yousa-Mirage/jiebaRS) 提供方便的自定义词典导入功能。
 
 ## 安装
 
 ### 从 CRAN 安装
 
-你可以从 CRAN 安装 r-cidian 的发布版本：
+从 CRAN 安装 r-cidian 的发布版本：
 
 ```r
 install.packages("cidian")
 ```
 
-> 如果您使用 Linux，您可以尝试从
-> [P3M](https://packagemanager.posit.co/client/#/repos/cran/packages/cidian/overview) 为不同的 Linux
-> 发行版安装预编译的二进制文件，避免从源代码编译。
+> 如果您使用 Linux，您可以尝试从 [P3M](https://packagemanager.posit.co/client/#/repos/cran/packages/cidian/overview) 为不同的 Linux 发行版安装预编译的二进制文件，避免从源代码编译。
 
 ### R-universe / R-multiverse
 
 R-universe 和 R-multiverse 上提供了预编译的二进制包：
 
 ```r
+# 从 R-universe 安装
 install.packages("cidian", repos = "https://yousa-mirage.r-universe.dev")
-```
 
-```r
+# 从 R-multiverse 安装
 install.packages("cidian", repos = "https://community.r-multiverse.org")
 ```
 
