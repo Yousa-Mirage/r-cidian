@@ -1,5 +1,7 @@
 # cidian (development version)
 
+- 底层解析库 cidian-rs 升级到 0.2.0，解析速度明显提升。
+- QPYD 词条编码为空时，`code` 现在是空字符向量，而不是包含一个空字符串的向量。
 - `as.data.frame()` 方法现在接受 `row.names`、`optional` 等标准参数，因此 `data.frame(x)` 可以正常工作。
 - `read_cidian()` 不再因用户在全局环境中定义了 `data.frame` 或 `I` 而失败。
 - `read_cidian()` 解析失败时的错误信息不再重复显示两次。
