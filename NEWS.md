@@ -7,6 +7,7 @@
 - `read_cidian()` 的错误现在带有类型信息：文件不存在时为 `cidian_file_error`，解析失败时为
   `cidian_parse_error`。
 - 未提供 `format` 且无法从扩展名推断格式时，`read_cidian()` 会给出更明确的错误提示。
+- 打印词典摘要时会显示词库描述。
 
 # cidian 0.1.0
 

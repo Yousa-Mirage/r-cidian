@@ -7,6 +7,7 @@
       Format: SCEL 
       Name: 象棋【官方推荐】
       Category: 象棋
+      Description: 官方推荐，词库来源于网友上传！
       Entries: 1,772 
       Weighted entries: 1,772 
 

@@ -255,6 +255,9 @@ print.summary.cidian_dictionary <- function(x, ...) {
   if (!is.null(x$category)) {
     cat("Category: ", x$category, "\n", sep = "")
   }
+  if (!is.null(x$description)) {
+    cat("Description: ", x$description, "\n", sep = "")
+  }
   cat(
     "Entries:",
     format(x$entries, big.mark = ",", trim = TRUE),

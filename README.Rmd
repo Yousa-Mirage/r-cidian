@@ -88,6 +88,7 @@ summary(dictionary)
 #> Format: QCEL 
 #> Name: 计算机名词
 #> Category: 计算机科技
+#> Description: 计算机专业词库
 #> Entries: 9,646 
 #> Weighted entries: 9,646
 
