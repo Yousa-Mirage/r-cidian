@@ -5,6 +5,10 @@
 #' @useDynLib cidian, .registration = TRUE
 NULL
 
+#' List the format identifiers supported by `cidian-rs`.
+#' @noRd
+supported_formats <- function() .Call(wrap__supported_formats)
+
 #' Parse a dictionary file with `cidian-rs` and convert it to R objects.
 #' @noRd
 parse_cidian <- function(path, format) .Call(wrap__parse_cidian, path, format)

@@ -3,14 +3,14 @@ use extendr_api::prelude::*;
 
 pub(crate) fn dictionary_to_r(
     dictionary: cidian_core::Result<cidian_core::Dictionary>,
-    format: &str,
+    format: cidian_core::Format,
 ) -> Result<List> {
     let dictionary = dictionary.map_err(|error| Error::Other(error.to_string()))?;
 
     Ok(list!(
         metadata = metadata_to_r(dictionary.metadata),
         entries = entries_to_r(dictionary.entries)?,
-        format = format
+        format = format.as_str()
     ))
 }
 

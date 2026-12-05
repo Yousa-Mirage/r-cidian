@@ -6,7 +6,7 @@
 #' @examples
 #' cidian_formats()
 cidian_formats <- function() {
-  c("scel", "qcel", "qpyd", "bdict", "bcd")
+  supported_formats()
 }
 
 #' Read a Chinese input-method dictionary
