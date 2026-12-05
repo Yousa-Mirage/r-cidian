@@ -15,7 +15,7 @@ path = "document.rs"
 
 [dependencies]
 cidian-core = { package = "cidian-rs", version = "0.1" }
-extendr-api = "*"
+extendr-api = "0.9"
 
 [profile.release]
 lto = true
