@@ -5,6 +5,8 @@
 .DS_Store
 .quarto
 src/rust/vendor
+src/.cargo
+src/vendor
 src/Makevars
 src/Makevars.win
 *.Rcheck
