@@ -36,6 +36,9 @@ MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.or
 包的功能，为 [`jiebaRS`](https://github.com/Yousa-Mirage/jiebaRS)
 提供方便的自定义词典导入功能。
 
+另有 Python 绑定包
+[`py-cidian`](https://github.com/Yousa-Mirage/py-cidian)。
+
 ## 安装
 
 ### 从 CRAN 安装

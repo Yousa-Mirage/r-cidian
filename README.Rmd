@@ -40,6 +40,8 @@ knitr::opts_chunk$set(
 
 `r-cidian` 是 qinwf/cidian 的现代化替代方案。开发初衷是仿照已经删库且无法编译的原 `cidian` 包的功能，为 [`jiebaRS`](https://github.com/Yousa-Mirage/jiebaRS) 提供方便的自定义词典导入功能。
 
+另有 Python 绑定包 [`py-cidian`](https://github.com/Yousa-Mirage/py-cidian)。
+
 ## 安装
 
 ### 从 CRAN 安装
@@ -109,14 +111,11 @@ dictionary$entries$code[[1]]
 #> [1] "a" "li" "tong"
 ```
 
-`write_words(dictionary, "words.txt")` 可以把词典中所有词语每行一个写入文本文件，可用于为 `jiebaRS`
-等分词工具提供自定义词典（`jiebaRS` 已内置了 `import_cidian()` 函数用于从输入法词库中导入自定义词语）。
+`write_words(dictionary, "words.txt")` 可以把词典中所有词语每行一个写入文本文件，可用于为 `jiebaRS` 等分词工具提供自定义词典（`jiebaRS` 已内置了 `import_cidian()` 函数用于从输入法词库中导入自定义词语）。
 
 ## 致谢
 
-- 感谢 nopdan 大佬的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及
-  [nopdan/rose](https://github.com/nopdan/rose)
-  蔷薇词库转换库，开发过程中大量参考了大佬的博客文章和代码实现。
+- 感谢 nopdan 大佬的[输入法词库解析系列文章](https://nopdan.com/series/lexicon/)以及 [nopdan/rose](https://github.com/nopdan/rose) 蔷薇词库转换库，开发过程中大量参考了大佬的博客文章和代码实现。
 - 感谢 qinwf/cidian 项目为本包提供了开发动机。
 
 ## 许可证
