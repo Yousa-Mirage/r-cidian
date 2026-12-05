@@ -1,0 +1,11 @@
+[lint]
+select = ["ALL"]
+fixable = ["ALL"]
+ignore = ["DPLYR", "nested_pipe"]
+default-exclude = true
+exclude = ["R/extendr-wrappers.R", "tools/config.R", "tools/msrv.R"]
+
+fix-roxygen = true
+
+[lint.assignment]
+operator = "<-"

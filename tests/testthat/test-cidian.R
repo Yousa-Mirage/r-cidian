@@ -14,8 +14,8 @@ test_that("a QCEL dictionary is converted to the common R model", {
   expect_s3_class(dictionary, "cidian_dictionary")
   expect_identical(dictionary$format, "qcel")
   expect_s3_class(dictionary$entries, "data.frame")
-  expect_identical(
-    names(dictionary$entries),
+  expect_named(
+    dictionary$entries,
     c("word", "code", "weight")
   )
 
@@ -24,7 +24,7 @@ test_that("a QCEL dictionary is converted to the common R model", {
   expect_type(dictionary$entries$weight, "double")
 
   expect_identical(nrow(dictionary$entries), 9646L)
-  expect_identical(length(dictionary$entries$code[[1]]), 3L)
+  expect_length(dictionary$entries$code[[1]], 3L)
 
   expect_identical(cidian_entries(dictionary), dictionary$entries)
   expect_identical(cidian_metadata(dictionary), dictionary$metadata)
@@ -45,7 +45,7 @@ test_that("entries match base data.frame() and ignore global masking", {
   )
 
   rlang::local_bindings(
-    data.frame = function(...) stop("masked"),
+    data.frame = function(...) stop("masked", call. = FALSE),
     .env = globalenv()
   )
   expect_identical(
@@ -103,7 +103,7 @@ test_that("an explicit format overrides the file extension", {
   source <- test_path("fixtures", "computer.qcel")
   target <- tempfile(fileext = ".bin")
   on.exit(unlink(target), add = TRUE)
-  expect_identical(file.copy(source, target), TRUE)
+  expect_true(file.copy(source, target))
 
   dictionary <- read_cidian(target, format = ".QCEL")
   expect_identical(dictionary$format, "qcel")
