@@ -1,6 +1,6 @@
 Package: cidian
 Title: Read and Parse Chinese Input-Method Dictionaries
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person(given = "Hao",
            family = "Cheng",

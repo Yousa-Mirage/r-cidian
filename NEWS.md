@@ -1,4 +1,4 @@
-# cidian (development version)
+# cidian 0.2.0
 
 - 性能：底层解析库 `cidian-rs` 升级到 0.2.0，解析速度明显提升。
 - 新增：改进了 `read_cidian()` 的报错信息。
