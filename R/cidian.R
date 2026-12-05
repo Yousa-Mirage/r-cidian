@@ -182,7 +182,10 @@ write_words <- function(x, path, ..., overwrite = NULL) {
     }
   }
 
-  writeLines(cidian_entries(x)$word, path, useBytes = TRUE)
+  # A binary connection keeps "\n" line endings on Windows as well.
+  con <- file(path, open = "wb")
+  on.exit(close(con), add = TRUE)
+  writeLines(cidian_entries(x)$word, con, useBytes = TRUE)
   invisible(path)
 }
 

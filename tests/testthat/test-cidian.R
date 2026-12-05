@@ -221,6 +221,9 @@ test_that("write_words() writes one word per line", {
   expect_identical(write_words(dictionary, target), target)
   words <- readLines(target, encoding = "UTF-8")
   expect_identical(words, dictionary$entries$word)
+
+  bytes <- readBin(target, "raw", n = file.size(target))
+  expect_false(as.raw(0x0d) %in% bytes)
 })
 
 test_that("write_words() asks before overwriting", {

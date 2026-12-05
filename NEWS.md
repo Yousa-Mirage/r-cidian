@@ -4,6 +4,7 @@
 - 新增：改进了 `read_cidian()` 的报错信息。
 - 新增：新增 `load_cidian()` 函数，可直接从字节流解析词库。
 - 修复：QPYD 词条编码为空时，`code` 现在是空字符向量，而不是包含一个空字符串的向量。
+- 修复：`write_words()` 在 Windows 上也使用 LF 换行。
 - 修复：`as.data.frame()` 方法现在接受 `row.names`、`optional` 等标准参数，因此 `data.frame(x)` 可以正常工作。
 - 修复：`read_cidian()` 不再因用户在全局环境中定义了 `data.frame` 或 `I` 而失败。
 - 修复：`read_cidian()` 解析失败时的错误信息不再重复显示两次。
