@@ -29,8 +29,8 @@ cidian_formats <- function() {
 #'   vectors, and `entries$weight` is a numeric vector.
 #' @export
 #' @examples
-#' x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
-#' x
+#' path <- system.file("extdata", "computer.qcel", package = "cidian")
+#' read_cidian(path)
 read_cidian <- function(
   path,
   ...,
@@ -69,14 +69,58 @@ read_cidian <- function(
       ))
     }
   } else {
-    rlang::check_string(format, allow_empty = FALSE, arg = "format")
-    format <- tolower(sub("^\\.", "", format))
-    rlang::arg_match(format, values = cidian_formats(), error_arg = "format")
+    format <- check_format(format)
   }
 
-  error_call <- rlang::current_env()
+  new_cidian_dictionary(parse_cidian(path, format))
+}
+
+#' Read a dictionary from a raw vector
+#'
+#' `load_cidian()` parses dictionary bytes that are already in memory, such as
+#' the result of [readBin()] or a downloaded response body. It returns the same
+#' `cidian_dictionary` object as [read_cidian()].
+#'
+#' @param data A raw vector containing the bytes of a dictionary file.
+#' @param ... Must be empty.
+#' @param format A format name, with or without a leading dot. Supported
+#'   values are `"scel"`, `"qcel"`, `"qpyd"`, `"bdict"`, and `"bcd"`.
+#'
+#' @return A `cidian_dictionary` object, as returned by [read_cidian()].
+#' @export
+#' @examples
+#' path <- system.file("extdata", "computer.qcel", package = "cidian")
+#' data <- readBin(path, "raw", n = file.size(path))
+#' load_cidian(data, format = "qcel")
+load_cidian <- function(data, ..., format) {
+  rlang::check_dots_empty()
+
+  if (!is.raw(data)) {
+    cli::cli_abort(
+      "{.arg data} must be a raw vector, not {.obj_type_friendly {data}}."
+    )
+  }
+  rlang::check_required(format)
+  format <- check_format(format)
+
+  new_cidian_dictionary(parse_cidian_raw(data, format))
+}
+
+check_format <- function(format, call = rlang::caller_env()) {
+  rlang::check_string(format, allow_empty = FALSE, arg = "format", call = call)
+  format <- tolower(sub("^\\.", "", format))
+  rlang::arg_match(
+    format,
+    values = cidian_formats(),
+    error_arg = "format",
+    error_call = call
+  )
+}
+
+# `parsed` is evaluated lazily inside tryCatch() so parser errors are caught.
+new_cidian_dictionary <- function(parsed, call = rlang::caller_env()) {
   result <- tryCatch(
-    parse_cidian(path, format),
+    parsed,
     error = function(error) {
       cli::cli_abort(
         c(
@@ -84,7 +128,7 @@ read_cidian <- function(
           "x" = "{conditionMessage(error)}"
         ),
         class = "cidian_parse_error",
-        call = error_call
+        call = call
       )
     }
   )

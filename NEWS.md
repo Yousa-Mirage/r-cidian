@@ -8,6 +8,7 @@
   `cidian_parse_error`。
 - 未提供 `format` 且无法从扩展名推断格式时，`read_cidian()` 会给出更明确的错误提示。
 - 打印词典摘要时会显示词库描述。
+- 新增 `load_cidian()`，可直接从 raw 向量解析词库。
 
 # cidian 0.1.0
 

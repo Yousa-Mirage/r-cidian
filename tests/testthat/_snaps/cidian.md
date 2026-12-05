@@ -1,3 +1,27 @@
+# load_cidian() gives actionable errors
+
+    Code
+      load_cidian("computer.qcel", format = "qcel")
+    Condition
+      Error in `load_cidian()`:
+      ! `data` must be a raw vector, not a string.
+    Code
+      load_cidian(data)
+    Condition
+      Error in `load_cidian()`:
+      ! `format` is absent but must be supplied.
+    Code
+      load_cidian(data, format = "unknown")
+    Condition
+      Error in `load_cidian()`:
+      ! `format` must be one of "scel", "qcel", "qpyd", "bdict", or "bcd", not "unknown".
+    Code
+      load_cidian(data, format = "qcel")
+    Condition
+      Error in `load_cidian()`:
+      ! Failed to parse dictionary file.
+      x invalid QCEL magic: found [01, 02, 03, 04]
+
 # dictionary methods expose stable summaries
 
     Code

@@ -22,7 +22,7 @@ Depends:
 Imports:
     cli,
     rlang
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
 Suggests:
     rmarkdown,
     spelling,

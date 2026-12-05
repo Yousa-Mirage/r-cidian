@@ -9,4 +9,8 @@ NULL
 #' @noRd
 parse_cidian <- function(path, format) .Call(wrap__parse_cidian, path, format)
 
+#' Parse dictionary bytes with `cidian-rs` and convert them to R objects.
+#' @noRd
+parse_cidian_raw <- function(data, format) .Call(wrap__parse_cidian_raw, data, format)
+
 # nolint end

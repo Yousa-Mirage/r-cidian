@@ -54,6 +54,34 @@ test_that("entries match base data.frame() and ignore global masking", {
   )
 })
 
+test_that("load_cidian() parses raw vectors like read_cidian()", {
+  path <- test_path("fixtures", "computer.qcel")
+  data <- readBin(path, "raw", n = file.size(path))
+
+  expect_identical(
+    load_cidian(data, format = ".QCEL"),
+    read_cidian(path)
+  )
+  expect_error(
+    load_cidian(data[1:16], format = "qcel"),
+    class = "cidian_parse_error"
+  )
+})
+
+test_that("load_cidian() gives actionable errors", {
+  data <- as.raw(1:16)
+
+  expect_snapshot(
+    {
+      load_cidian("computer.qcel", format = "qcel")
+      load_cidian(data)
+      load_cidian(data, format = "unknown")
+      load_cidian(data, format = "qcel")
+    },
+    error = TRUE
+  )
+})
+
 test_that("all supported parser formats can be read", {
   fixtures <- c(
     scel = "xiangqi.scel",

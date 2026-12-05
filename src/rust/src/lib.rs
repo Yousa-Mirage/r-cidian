@@ -16,8 +16,36 @@ fn parse_cidian(path: &str, format: &str) -> Result<List> {
                 "unsupported dictionary format `{format}`"
             )));
         }
-    }
-    .map_err(|error| Error::Other(error.to_string()))?;
+    };
+
+    dictionary_to_r(dictionary, format)
+}
+
+/// Parse dictionary bytes with `cidian-rs` and convert them to R objects.
+/// @noRd
+#[extendr]
+fn parse_cidian_raw(data: &[u8], format: &str) -> Result<List> {
+    let dictionary = match format {
+        "scel" => cidian_core::scel::parse(data),
+        "qcel" => cidian_core::qcel::parse(data),
+        "qpyd" => cidian_core::qpyd::parse(data),
+        "bdict" => cidian_core::bdict::parse(data),
+        "bcd" => cidian_core::bcd::parse(data),
+        _ => {
+            return Err(Error::Other(format!(
+                "unsupported dictionary format `{format}`"
+            )));
+        }
+    };
+
+    dictionary_to_r(dictionary, format)
+}
+
+fn dictionary_to_r(
+    dictionary: cidian_core::Result<cidian_core::Dictionary>,
+    format: &str,
+) -> Result<List> {
+    let dictionary = dictionary.map_err(|error| Error::Other(error.to_string()))?;
 
     Ok(list!(
         metadata = metadata_to_r(dictionary.metadata),
@@ -77,4 +105,5 @@ fn entries_to_r(entries: Vec<cidian_core::Entry>) -> Result<List> {
 extendr_module! {
     mod cidian;
     fn parse_cidian;
+    fn parse_cidian_raw;
 }

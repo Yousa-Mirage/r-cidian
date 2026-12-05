@@ -30,6 +30,6 @@ The format is inferred from the file extension when \code{format} is omitted or
 wrong.
 }
 \examples{
-x <- read_cidian(system.file("extdata", "computer.qcel", package = "cidian"))
-x
+path <- system.file("extdata", "computer.qcel", package = "cidian")
+read_cidian(path)
 }
